@@ -7,10 +7,10 @@
 #define VITORIA   3
 
 
-#define CHAO    630    // y do chao
-#define AREA    780    // x da linha dos 6 metros
-#define GOL_X   1110   // x da trave
-#define GOL_Y   330    // y do travessao
+#define CHAO    630    
+#define AREA    780    
+#define GOL_X   1110   
+#define GOL_Y   330    
 
 // tamanhos dos desenhos
 #define RICO_L     140
@@ -49,22 +49,20 @@ int jogar_handebol(void) {
     bool noChao = true;
     bool jaMexeuNoAr = false;  // no ar so pode mudar de lugar 1 vez
 
-    // bola
+
     bool comBola = true;
     int passos = 0, tempoDrible = 0;   // tempoDrible > 0 = bola quicando
     float bolaX = 0, bolaY = 0, bolaVelX = 0, bolaVelY = 0;
     float forca = 0, variacaoForca = 2;   // barra de forca vai de 0 a 100 e volta
 
-    // goleira (Ana)
     float goleiroX = 960, goleiroY = CHAO - GOLEIRO_A, goleiroVelX = -2, goleiroVelY = 0;
     bool goleiroDecidiu = false;   // ja sorteou se pula nesse arremesso?
 
-    // placar
     int gols = 0, arremessos = 0;
-    int infracao = 0;          // 1 = mais de 3 passos, 2 = pisou na area
-    char* resultado = NULL;    // "GOOOL!" etc. NULL = sem mensagem
+    int infracao = 0;          
+    char* resultado = NULL;    
     int tempoResultado = 0;
-    bool reiniciar = true;     // volta tudo para a posicao inicial
+    bool reiniciar = true;     
 
     bool rodando = true, redesenhar = false;
     char texto[100];
@@ -131,7 +129,7 @@ int jogar_handebol(void) {
                 if (tecla == ALLEGRO_KEY_S && comBola && noChao && tempoDrible == 0) {
                     tempoDrible = 20; passos = 0;
                 }
-                // ESPACO = arremessar (no pulo a bola sai do punho levantado)
+              
                 if (tecla == ALLEGRO_KEY_SPACE && comBola && tempoDrible == 0) {
                     bolaX = ricoX + 105;
                     if (direcao == -1) bolaX = ricoX - 5;
@@ -146,7 +144,6 @@ int jogar_handebol(void) {
             }
         }
 
-        // ---------- 2) ATUALIZAR (60 vezes por segundo) ----------
         if (evento.type == ALLEGRO_EVENT_TIMER) redesenhar = true;
 
         if (evento.type == ALLEGRO_EVENT_TIMER && estado == HANDEBOL) {

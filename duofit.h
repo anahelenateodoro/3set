@@ -20,13 +20,9 @@
 #define VOLTAR_MENU  0
 #define FECHAR_JOGO  2
 
-// Fontes, imagens e som sao carregados uma vez so no comeco do jogo
-// e todas as fases usam os mesmos (assim gasta menos memoria).
-// O "extern" quer dizer que a variavel foi criada em outro arquivo (comum.c).
-extern ALLEGRO_FONT* fonte;          // texto normal
-extern ALLEGRO_FONT* fonteGrande;    // titulos
-extern ALLEGRO_FONT* fonteMenu;      // botoes do menu
-
+extern ALLEGRO_FONT* fonte;          
+extern ALLEGRO_FONT* fonteGrande;    
+extern ALLEGRO_FONT* fonteMenu;    
 extern ALLEGRO_BITMAP* bola;
 extern ALLEGRO_BITMAP* anaAndando;
 extern ALLEGRO_BITMAP* anaPulando;

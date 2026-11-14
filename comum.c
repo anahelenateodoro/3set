@@ -47,12 +47,8 @@ bool carregar_recursos(void) {
         return false;
     }
 
-    // Recorta cada pose da folha de imagens.
-    // al_create_sub_bitmap nao copia a imagem, so aponta para um pedaco dela.
-    // Ana (goleira): cada pose tem 256 x 384
     anaAndando = al_create_sub_bitmap(imagemAna, 256, 0, 256, 384);
     anaPulando = al_create_sub_bitmap(imagemAna, 256, 384, 256, 384);
-    // Rico: as 3 poses de 256 x 384 ficam na linha de cima
     ricoParado = al_create_sub_bitmap(imagemRico, 0, 0, 256, 384);
     ricoAndando = al_create_sub_bitmap(imagemRico, 256, 0, 256, 384);
     ricoPulando = al_create_sub_bitmap(imagemRico, 512, 0, 256, 384);
@@ -69,14 +65,22 @@ bool carregar_recursos(void) {
 
 
 void liberar_recursos(void) {
-    if (anaAndando != NULL) al_destroy_bitmap(anaAndando);
-    if (anaPulando != NULL) al_destroy_bitmap(anaPulando);
-    if (ricoParado != NULL) al_destroy_bitmap(ricoParado);
-    if (ricoAndando != NULL) al_destroy_bitmap(ricoAndando);
-    if (ricoPulando != NULL) al_destroy_bitmap(ricoPulando);
-    if (imagemAna != NULL) al_destroy_bitmap(imagemAna);
-    if (imagemRico != NULL) al_destroy_bitmap(imagemRico);
-    if (bola != NULL) al_destroy_bitmap(bola);
+    if (anaAndando != NULL)
+      al_destroy_bitmap(anaAndando);
+    if (anaPulando != NULL) 
+      al_destroy_bitmap(anaPulando);
+    if (ricoParado != NULL) 
+      al_destroy_bitmap(ricoParado);
+    if (ricoAndando != NULL)
+      al_destroy_bitmap(ricoAndando);
+    if (ricoPulando != NULL)
+      al_destroy_bitmap(ricoPulando);
+    if (imagemAna != NULL) 
+       al_destroy_bitmap(imagemAna);
+    if (imagemRico != NULL) 
+       al_destroy_bitmap(imagemRico);
+    if (bola != NULL)
+       al_destroy_bitmap(bola);
     if (somGol != NULL) {
         al_stop_samples();
         al_destroy_sample(somGol);
