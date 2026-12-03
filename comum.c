@@ -29,6 +29,10 @@ int pontosPorFase[3] = { 0, 0, 0 };
 int recorde = 0;
 int faseLiberada = 1;
 
+float escala = 1;
+float sobraX = 0;
+float sobraY = 0;
+
 ALLEGRO_FONT* abrir_fonte(int tamanho, bool negrito) {
     ALLEGRO_FONT* f = al_load_ttf_font(negrito ? "C:/Windows/Fonts/arialbd.ttf" : "C:/Windows/Fonts/arial.ttf", tamanho, 0);
     if (f == NULL) f = al_load_ttf_font(negrito ? "/System/Library/Fonts/Supplemental/Arial Bold.ttf"
@@ -173,6 +177,11 @@ void esperar_evento(ALLEGRO_EVENT_QUEUE* fila, ALLEGRO_EVENT* evento) {
     while (evento->type == ALLEGRO_EVENT_MOUSE_AXES &&
         al_peek_next_event(fila, &proximo) && proximo.type == ALLEGRO_EVENT_MOUSE_AXES) {
         al_get_next_event(fila, evento);
+    }
+    // o mouse vem na posicao real do monitor: converte de volta para o jogo de 1200 x 750
+    if (evento->type == ALLEGRO_EVENT_MOUSE_AXES || evento->type == ALLEGRO_EVENT_MOUSE_BUTTON_DOWN) {
+        evento->mouse.x = (evento->mouse.x - sobraX) / escala;
+        evento->mouse.y = (evento->mouse.y - sobraY) / escala;
     }
 }
 

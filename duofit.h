@@ -65,6 +65,11 @@ extern int pontosPorFase[3];  // pontos de cada fase neste jogo (0 handebol, 1 a
 extern int recorde;
 extern int faseLiberada;  // ultima fase que o jogador pode abrir (1 handebol, 2 atletismo, 3 basquete)
 
+// tela cheia: quanto o jogo foi esticado e o tamanho das faixas pretas (calculados no main.c)
+extern float escala;
+extern float sobraX;
+extern float sobraY;
+
 #define ARQUIVO_RECORDE "recorde.txt"
 
 // comum.c

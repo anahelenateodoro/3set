@@ -22,7 +22,7 @@ int main(int argc, char** argv) {
 
     al_set_new_display_option(ALLEGRO_DEPTH_SIZE, 0, ALLEGRO_SUGGEST);
 
-    al_set_new_display_flags(ALLEGRO_OPENGL);
+    al_set_new_display_flags(ALLEGRO_OPENGL | ALLEGRO_FULLSCREEN_WINDOW);
 
     ALLEGRO_DISPLAY* janela = al_create_display(LARGURA, ALTURA);
     if (janela == NULL) {
@@ -30,6 +30,22 @@ int main(int argc, char** argv) {
         return 1;
     }
     al_set_window_title(janela, "DuoFit");
+
+    // tela cheia: o jogo continua desenhando em 1200 x 750 e o Allegro estica para o monitor
+    float largTela = al_get_display_width(janela);
+    float altTela = al_get_display_height(janela);
+    escala = largTela / LARGURA;
+    if (altTela / ALTURA < escala) escala = altTela / ALTURA;   // o menor, para nao deformar
+    sobraX = (largTela - LARGURA * escala) / 2;                // centraliza
+    sobraY = (altTela - ALTURA * escala) / 2;
+
+    ALLEGRO_TRANSFORM t;
+    al_identity_transform(&t);
+    al_scale_transform(&t, escala, escala);
+    al_translate_transform(&t, sobraX, sobraY);
+    al_use_transform(&t);
+    // nao deixa desenhar nas faixas pretas (a pista do atletismo vai alem de 1200)
+    al_set_clipping_rectangle(sobraX, sobraY, LARGURA * escala, ALTURA * escala);
 
     int subidas = 0;
     while (!al_filename_exists("assets/bola.png") && subidas < 3) {
