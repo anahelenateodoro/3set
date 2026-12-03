@@ -95,6 +95,18 @@ Fontes, imagens e som são carregados uma vez só no começo (`carregar_recursos
 e todas as fases usam os mesmos. As poses dos personagens são recortes
 (`al_create_sub_bitmap`) da mesma imagem, então não ocupam memória a mais.
 
+## Instalar no Windows (sem compilar)
+
+Para só jogar, não é preciso Visual Studio nem Allegro.
+
+1. Baixe o `DuoFit-Instalador.exe` na página de
+   [Releases](https://github.com/anahelenateodoro/3set/releases/latest).
+2. Abra o arquivo e siga os passos do instalador.
+3. Se o Windows mostrar "O Windows protegeu o computador", clique em
+   **Mais informações** e depois em **Executar assim mesmo**. O aviso aparece
+   porque o instalador não tem assinatura digital.
+4. Abra o DuoFit pelo atalho criado pelo instalador.
+
 ## Visual Studio (Windows)
 
 1. Crie um projeto **C++ vazio** e adicione os 7 arquivos `.c` e o `duofit.h`
